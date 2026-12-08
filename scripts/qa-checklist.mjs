@@ -138,7 +138,18 @@ if (fs.existsSync(redirectsFile)) {
     fail('Store/affiliate links', '_redirects pro must 301 to Pro product page');
   } else if (!r.includes('/go/the-isle/ ') || !r.includes(' 302')) {
     fail('Store/affiliate links', '_redirects /go/ must be 302-only (no HTML bridge)');
-  } else ok(`public/_redirects OK (${ruleLines.length} rules, relative sources)`);
+  } else {
+    const selfRedirects = ruleLines.filter((line) => {
+      const [from, to] = line.split(/\s+/);
+      return from === to;
+    });
+    if (selfRedirects.length) {
+      fail(
+        'Store/affiliate links',
+        `_redirects has self-redirect loop(s): ${selfRedirects.slice(0, 3).join('; ')}`,
+      );
+    } else ok(`public/_redirects OK (${ruleLines.length} rules, relative sources)`);
+  }
 }
 const goBridge = path.join(dist, 'go');
 if (fs.existsSync(goBridge)) {

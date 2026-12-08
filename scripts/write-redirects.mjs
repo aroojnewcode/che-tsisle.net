@@ -20,6 +20,13 @@ function isTrailingSlashOnly(from, to) {
   return from !== '/' && !from.endsWith('/') && `${from}/` === to;
 }
 
+/** Same-path rules loop on Cloudflare Workers assets (HTTP 500). */
+function isNoOpRedirect(from, to) {
+  if (from === to) return true;
+  if (isTrailingSlashOnly(from, to)) return true;
+  return false;
+}
+
 /**
  * Prefer slash forms so force-trailing-slash → exact rule.
  * Drop slash-only no-ops to stay under CF's 100-rule cap.
@@ -32,7 +39,7 @@ function encodeCfSource(from) {
 function cfPathRedirects() {
   const byDest = new Map();
   for (const [from, to] of PATH_REDIRECTS) {
-    if (isTrailingSlashOnly(from, to)) continue;
+    if (isNoOpRedirect(from, to)) continue;
     const encoded = encodeCfSource(from);
     const key = encoded.endsWith('/') ? encoded : `${encoded}/`;
     // Prefer the slash-form source when both exist.
