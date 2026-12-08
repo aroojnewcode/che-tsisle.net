@@ -10,9 +10,8 @@ export interface Env {
 }
 
 const CANONICAL_HOST = 'che-tsisle.net';
-const LEGACY_HOSTS = new Set([
-  'che-tsisle.net',
-  'www.che-tsisle.net',
+/** Alternate domains → 301 to CANONICAL_HOST (must not include the canonical host itself). */
+const ALIAS_HOSTS = new Set([
   'reddead2cheats.net',
   'www.reddead2cheats.net',
   'isle-cheats.com',
@@ -25,7 +24,7 @@ const LEGACY_HOSTS = new Set([
 
 function needsHostRedirect(request: Request, url: URL): boolean {
   const host = url.hostname.toLowerCase();
-  if (LEGACY_HOSTS.has(host)) return true;
+  if (ALIAS_HOSTS.has(host)) return true;
   if (host !== CANONICAL_HOST && host !== `www.${CANONICAL_HOST}`) return false;
 
   const forwarded = (request.headers.get('x-forwarded-proto') ?? '')

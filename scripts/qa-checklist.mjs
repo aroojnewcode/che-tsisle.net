@@ -366,7 +366,14 @@ if (!fs.existsSync(workerFile)) fail('Host 301 worker', 'src/worker.ts missing')
 else if (!read(wranglerFile).includes('main = "src/worker.ts"')) fail('Host 301 worker', 'wrangler.toml missing worker main');
 else if (!/run_worker_first\s*=\s*true/.test(read(wranglerFile))) {
   fail('Host 301 worker', 'wrangler.toml must set assets.run_worker_first = true');
-} else ok('Cloudflare Worker host redirect entry wired');
+} else {
+  const workerSrc = read(workerFile);
+  if (/LEGACY_HOSTS/.test(workerSrc) && /['"]che-tsisle\.net['"]/.test(workerSrc.split('LEGACY_HOSTS')[1]?.split(']')[0] ?? '')) {
+    fail('Host 301 worker', 'canonical che-tsisle.net must not be in LEGACY_HOSTS (redirect loop → HTTP 500)');
+  } else if (/ALIAS_HOSTS[\s\S]*?['"]che-tsisle\.net['"]/.test(workerSrc)) {
+    fail('Host 301 worker', 'canonical che-tsisle.net must not be in ALIAS_HOSTS (redirect loop → HTTP 500)');
+  } else ok('Cloudflare Worker host redirect entry wired');
+}
 if (fs.existsSync(path.join(dist, 'blog', 'patch-day', 'index.html')) &&
     fs.existsSync(path.join(dist, 'blog', 'eac-error', 'index.html'))) {
   ok('patch-day and eac-error blog pages built');
