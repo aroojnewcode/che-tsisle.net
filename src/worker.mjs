@@ -72,21 +72,6 @@ function needsHostRedirect(request, url) {
   return host.startsWith('www.') || proto === 'http';
 }
 
-/** HTML routes without extension → trailing slash (matches Astro canonical URLs). */
-function assetRequestFor(request) {
-  const url = new URL(request.url);
-  const { pathname } = url;
-  if (
-    pathname !== '/' &&
-    !pathname.endsWith('/') &&
-    !/\.[a-z0-9]+$/i.test(pathname)
-  ) {
-    url.pathname = `${pathname}/`;
-    return new Request(url.toString(), request);
-  }
-  return request;
-}
-
 export default {
   async fetch(request, env) {
     try {
@@ -110,7 +95,8 @@ export default {
         });
       }
 
-      return env.ASSETS.fetch(assetRequestFor(request));
+      // Trailing slashes: assets.html_handling (do not rewrite here — double handling loops).
+      return env.ASSETS.fetch(request);
     } catch (err) {
       console.error('worker.fetch failed', err);
       return new Response('Internal error', {

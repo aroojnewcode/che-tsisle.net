@@ -129,15 +129,15 @@ if (fs.existsSync(redirectsFile)) {
     fail('Store/affiliate links', '_redirects must not use absolute source URLs (CF Workers)');
   } else if (ruleLines.length > 100) {
     fail('Store/affiliate links', `_redirects has ${ruleLines.length} rules (CF max 100)`);
-  } else if (!r.includes('%2Fproducts%2Fthe-isle-novaxware')) {
-    fail('Store/affiliate links', '_redirects missing the-isle-novaxware product');
-  } else if (!r.includes('%2Fproducts%2Fhwid-spoofer')) fail('Store/affiliate links', '_redirects missing hwid');
-  else if (!r.includes('/cheats/lite/ /products/the-isle-cheats/lite/ 301')) {
+  } else if (r.includes('/go/the-isle/ ') && r.includes(' 302')) {
+    fail(
+      'Store/affiliate links',
+      '_redirects must not define /go/* checkout (worker-only — avoids redirect loops)',
+    );
+  } else if (!r.includes('/cheats/lite/ /products/the-isle-cheats/lite/ 301')) {
     fail('Store/affiliate links', '_redirects lite must 301 to Lite product page');
   } else if (!r.includes('/cheats/pro/ /products/the-isle-cheats/pro/ 301')) {
     fail('Store/affiliate links', '_redirects pro must 301 to Pro product page');
-  } else if (!r.includes('/go/the-isle/ ') || !r.includes(' 302')) {
-    fail('Store/affiliate links', '_redirects /go/ must be 302-only (no HTML bridge)');
   } else {
     const selfRedirects = ruleLines.filter((line) => {
       const [from, to] = line.split(/\s+/);
@@ -156,6 +156,15 @@ if (fs.existsSync(goBridge)) {
   fail('Store/affiliate links', 'dist/go HTML bridge present — /go must be 302-only');
 } else {
   ok('/go has no HTML bridge in dist (302-only)');
+}
+const workerMjs = path.join(src, 'worker.mjs');
+if (fs.existsSync(workerMjs)) {
+  const w = read(workerMjs);
+  if (!w.includes('%2Fproducts%2Fthe-isle-novaxware')) {
+    fail('Store/affiliate links', 'worker.mjs missing the-isle checkout URL');
+  } else ok('Worker handles /go/* checkout (not _redirects)');
+} else {
+  fail('Store/affiliate links', 'worker.mjs missing');
 }
 
 // 4) Original copy / no leftover games in user-facing src

@@ -2,19 +2,13 @@
 export const PATH_REDIRECTS = new Map([
   // Legacy Red Dead product URLs → The Isle catalog
   ['/products/the-isle-cheats', '/products/the-isle-cheats/'],
-  ['/products/the-isle-cheats/', '/products/the-isle-cheats/'],
   ['/products/the-isle-cheats/elite', '/products/the-isle-cheats/'],
   ['/products/the-isle-cheats/elite/', '/products/the-isle-cheats/'],
   ['/products/the-isle-cheats/lite', '/products/the-isle-cheats/lite/'],
-  ['/products/the-isle-cheats/lite/', '/products/the-isle-cheats/lite/'],
   ['/products/the-isle-cheats/pro', '/products/the-isle-cheats/pro/'],
-  ['/products/the-isle-cheats/pro/', '/products/the-isle-cheats/pro/'],
   ['/products/the-isle-cheats/hwid-spoofer', '/products/the-isle-cheats/hwid-spoofer/'],
-  ['/products/the-isle-cheats/hwid-spoofer/', '/products/the-isle-cheats/hwid-spoofer/'],
   ['/products/the-isle-cheats/ugc', '/products/the-isle-cheats/ugc/'],
-  ['/products/the-isle-cheats/ugc/', '/products/the-isle-cheats/ugc/'],
   ['/products/the-isle-cheats/utilities', '/products/the-isle-cheats/utilities/'],
-  ['/products/the-isle-cheats/utilities/', '/products/the-isle-cheats/utilities/'],
   ['/go/red-dead-2', '/go/the-isle/'],
   ['/go/red-dead-2/', '/go/the-isle/'],
   ['/blog', '/blog/'],
@@ -102,8 +96,6 @@ export const PATH_REDIRECTS = new Map([
   ['/forum/how-to-learn-spray-control-on-a-private-server/', '/blog/cheat-codes/'],
   ['/forum/what-to-check-after-an-eac-patch', '/blog/patch-day/'],
   ['/forum/what-to-check-after-an-eac-patch/', '/blog/patch-day/'],
-  ['/products/the-isle-cheats/utilities', '/products/the-isle-cheats/utilities/'],
-  ['/products/the-isle-cheats', '/products/the-isle-cheats/'],
   ['/products/the-isle-cheats/account-recovery', '/products/the-isle-cheats/ugc/'],
   ['/products/the-isle-cheats/account-recovery/', '/products/the-isle-cheats/ugc/'],
 
@@ -166,7 +158,6 @@ export const PATH_REDIRECTS = new Map([
   ['/go/isle', '/go/the-isle/'],
   ['/go/isle/', '/go/the-isle/'],
   ['/blog/the-isle-cheats-aimbot-esp', '/blog/the-isle-cheats-aimbot-esp/'],
-  ['/blog/the-isle-cheats-aimbot-esp/', '/blog/the-isle-cheats-aimbot-esp/'],
 ]);
 
 /** Paths that should not receive a forced trailing slash. */
