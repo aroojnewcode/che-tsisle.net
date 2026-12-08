@@ -2,7 +2,7 @@
 # Worker 301s legacy/www/http to https://che-tsisle.net; assets serve dist/.
 # run_worker_first is required so host redirects run before index.html is served.
 name = "che-tsisle-net"
-main = "src/worker.ts"
+main = "src/worker.mjs"
 compatibility_date = "2026-10-26"
 
 [build]

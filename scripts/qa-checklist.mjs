@@ -191,7 +191,7 @@ for (const file of srcFiles) {
         file.includes('redirects.mjs') ||
         file.includes('path-redirects.mjs') ||
         file.includes('checkout.ts') ||
-        file.includes('worker.ts') ||
+        file.includes('worker.mjs') ||
         file.includes(`blog${path.sep}[slug].astro`)
       ) {
         continue;
@@ -360,10 +360,10 @@ if (fs.existsSync(reviewsHtml)) {
     fail('Reviews schema', 'self-serving Review JSON-LD still present');
   } else ok('Reviews page has no AggregateRating / Review schema');
 }
-const workerFile = path.join(src, 'worker.ts');
+const workerFile = path.join(src, 'worker.mjs');
 const wranglerFile = path.join(root, 'wrangler.toml');
-if (!fs.existsSync(workerFile)) fail('Host 301 worker', 'src/worker.ts missing');
-else if (!read(wranglerFile).includes('main = "src/worker.ts"')) fail('Host 301 worker', 'wrangler.toml missing worker main');
+if (!fs.existsSync(workerFile)) fail('Host 301 worker', 'src/worker.mjs missing');
+else if (!read(wranglerFile).includes('main = "src/worker.mjs"')) fail('Host 301 worker', 'wrangler.toml missing worker main');
 else if (!/run_worker_first\s*=\s*true/.test(read(wranglerFile))) {
   fail('Host 301 worker', 'wrangler.toml must set assets.run_worker_first = true');
 } else {
