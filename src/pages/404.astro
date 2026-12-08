@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/icons/Icon.astro';
+import { Button } from '@/components/starwind/button';
+import { ROUTES } from '../utils/path';
+import { resolvePageSeo } from '../config/seo';
+import { getPageH1, getPageLead } from '../config/pageSeo';
+
+const seo = resolvePageSeo('/404/');
+const notFoundH1 = getPageH1('/404/') ?? 'The Isle Cheats page not found';
+const notFoundLead = getPageLead('/404/') ?? seo.description;
+---
+
+<BaseLayout title={seo.title} description={seo.description} noindex={true}>
+  <section class="py-16 md:py-24">
+    <div class="mx-auto max-w-lg px-5 text-center">
+      <p class="text-sm font-semibold uppercase tracking-wider text-primary">404</p>
+      <h1 class="mt-3 text-3xl font-bold normal-case md:text-4xl">{notFoundH1}</h1>
+      <p class="mt-4 text-muted-foreground">{notFoundLead}</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+        <Button as="a" href={ROUTES.home} variant="primary">
+          Back to home
+          <Icon name="arrowRight" size={17} />
+        </Button>
+        <Button as="a" href={ROUTES.productsLite} variant="outline">The Isle Lite</Button>
+        <Button as="a" href={ROUTES.productsPro} variant="outline">The Isle Pro</Button>
+        <Button as="a" href={ROUTES.status} variant="outline">Loader status</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
